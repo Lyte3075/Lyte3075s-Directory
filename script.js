@@ -4,7 +4,7 @@
    ========================================================= */
 
 const DIRECTORY_NAME = "CHR0M4";
-const SITE_ACCENT_PRESET = "Pink";
+const SITE_ACCENT_PRESET = "Vivid Red";
 
 const ACCENT_PRESETS = {
   "Green": "#65ff9a",
