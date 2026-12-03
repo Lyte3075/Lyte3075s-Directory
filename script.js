@@ -94,14 +94,18 @@ function applyDirectoryName() {
   if (!name) return;
   document.title = name + "'s Directory";
 
-  const brandName = document.querySelector(".brand > span");
-  if (brandName) brandName.textContent = name;
+  document.querySelectorAll(".brand > span").forEach(brandName => {
+    brandName.textContent = name;
+  });
 
   const heroName = document.querySelector(".hero .gradient-text");
   if (heroName) heroName.textContent = name + "'s Directory";
 
   const aboutLead = document.querySelector(".about-lead");
   if (aboutLead) aboutLead.textContent = aboutLead.textContent.replace(/CHR0M4/g, name);
+
+  const footerCopy = document.querySelector(".footer-copy");
+  if (footerCopy) footerCopy.innerHTML = footerCopy.innerHTML.replace(/CHR0M4/g, name);
 }
 
 const GITHUB_USER = "Lyte3075";
@@ -368,7 +372,11 @@ function applyAccentColor() {
   root.style.setProperty("--green-soft", "color-mix(in srgb, " + color + " 78%, white)");
   root.style.setProperty("--green-dim", "color-mix(in srgb, " + color + " 48%, #26332b)");
   root.style.setProperty("--line", "color-mix(in srgb, " + color + " 22%, transparent)");
-  root.style.setProperty("--accent-glow", color + "33");
+  root.style.setProperty("--accent-glow", "color-mix(in srgb, " + color + " 20%, transparent)");
+  root.style.setProperty("--bg", "color-mix(in srgb, #070b09 91%, " + color + " 9%)");
+  root.style.setProperty("--panel", "color-mix(in srgb, #0a0e0c 90%, " + color + " 10%)");
+  root.style.setProperty("--panel-strong", "color-mix(in srgb, #090d0b 88%, " + color + " 12%)");
+  root.style.setProperty("--accent-tint", "color-mix(in srgb, " + color + " 10%, transparent)");
 }
 
 if (document.readyState === "loading") {
