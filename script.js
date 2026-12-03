@@ -1,4 +1,22 @@
 /* =========================================================
+   SITE SETTINGS
+   Change these values to configure the directory.
+   ========================================================= */
+
+const DIRECTORY_NAME = "CHR0M4";
+const SITE_ACCENT_PRESET = "Green";
+
+const ACCENT_PRESETS = {
+  "Green": "#65ff9a",
+  "Vivid Red": "#ff1744",
+  "Azure": "#38bdf8",
+  "Violet": "#a78bfa",
+  "Amber": "#fbbf24",
+  "Pink": "#f472b6",
+  "White": "#e5e7eb"
+};
+
+/* =========================================================
    LYTE3075 DIRECTORY
    SECTION 01: MY PICKS CARD MANAGEMENT
    Add, edit, copy, or remove objects in PROJECTS below.
@@ -70,13 +88,6 @@ const PROFILE_LINKS = [
     icon: "assets/icons/discord-icon.png"
   },
 ];
-
-/* =========================================================
-   SECTION 00: PERSONAL NAME
-   Change this value to update the name shown around the site.
-   Keep GITHUB_USER below as your actual GitHub username.
-   ========================================================= */
-const DIRECTORY_NAME = "CHR0M4";
 
 function applyDirectoryName() {
   const name = String(DIRECTORY_NAME || "").trim();
@@ -349,27 +360,6 @@ function initDirectory() {
   });
 }
 
-
-/* =========================================================
-   SECTION 05: SITE ACCENT COLOR
-   Choose the site's accent preset here. This is controlled
-   by the site owner, not by individual visitors.
-
-   Available presets: Green, Vivid Red, Azure, Violet,
-   Amber, Pink, White.
-   ========================================================= */
-
-const SITE_ACCENT_PRESET = "Green";
-
-const ACCENT_PRESETS = {
-  "Green": "#65ff9a",
-  "Vivid Red": "#ff1744",
-  "Azure": "#38bdf8",
-  "Violet": "#a78bfa",
-  "Amber": "#fbbf24",
-  "Pink": "#f472b6",
-  "White": "#e5e7eb"
-};
 
 function applyAccentColor() {
   const color = ACCENT_PRESETS[SITE_ACCENT_PRESET] || ACCENT_PRESETS.Green;
