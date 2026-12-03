@@ -377,6 +377,17 @@ function applyAccentColor() {
   root.style.setProperty("--panel", "color-mix(in srgb, #0a0e0c 90%, " + color + " 10%)");
   root.style.setProperty("--panel-strong", "color-mix(in srgb, #090d0b 88%, " + color + " 12%)");
   root.style.setProperty("--accent-tint", "color-mix(in srgb, " + color + " 10%, transparent)");
+  // Match the browser's overscroll/status-bar surface to the selected theme.
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    const hex = color.replace("#", "");
+    const fullHex = hex.length === 3 ? hex.split("").map(part => part + part).join("") : hex;
+    const r = parseInt(fullHex.slice(0, 2), 16);
+    const g = parseInt(fullHex.slice(2, 4), 16);
+    const b = parseInt(fullHex.slice(4, 6), 16);
+    const mix = value => Math.round(value * 0.10 + 7 * 0.90).toString(16).padStart(2, "0");
+    metaTheme.setAttribute("content", "#" + mix(r) + mix(g) + mix(b));
+  }
 }
 
 if (document.readyState === "loading") {
