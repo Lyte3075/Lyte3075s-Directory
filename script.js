@@ -327,8 +327,117 @@ function initDirectory() {
   });
 }
 
+
+/* =========================================================
+   SECTION 05: ACCENT COLOR SETTINGS
+   Change the directory accent without editing style.css.
+   The selected color is saved in this browser.
+   ========================================================= */
+
+const ACCENT_PRESETS = [
+  { name: "Green", value: "#65ff9a" },
+  { name: "Vivid Red", value: "#ff1744" },
+  { name: "Azure", value: "#38bdf8" },
+  { name: "Violet", value: "#a78bfa" },
+  { name: "Amber", value: "#fbbf24" },
+  { name: "Pink", value: "#f472b6" },
+  { name: "White", value: "#e5e7eb" }
+];
+
+function applyAccentColor(color) {
+  if (!/^#[0-9a-f]{6}$/i.test(color)) return;
+  const root = document.documentElement;
+  root.style.setProperty("--green", color);
+  root.style.setProperty("--green-soft", "color-mix(in srgb, " + color + " 78%, white)");
+  root.style.setProperty("--green-dim", "color-mix(in srgb, " + color + " 48%, #26332b)");
+  root.style.setProperty("--line", "color-mix(in srgb, " + color + " 22%, transparent)");
+  root.style.setProperty("--accent-glow", color + "33");
+  try { localStorage.setItem("lyte-directory-accent", color); } catch (_) {}
+  document.querySelectorAll("[data-accent-value]").forEach(button => {
+    const active = button.dataset.accentValue.toLowerCase() === color.toLowerCase();
+    button.setAttribute("aria-pressed", String(active));
+  });
+  const picker = document.querySelector("#accent-custom-color");
+  if (picker) picker.value = color;
+}
+
+function initAccentSettings() {
+  if (document.querySelector("#accent-settings")) return;
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #accent-settings { position: fixed; z-index: 30; right: 20px; bottom: 20px; font-family: var(--mono); color: var(--text); }
+    #accent-settings-toggle { width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 50%; color: var(--green); background: var(--panel-strong); box-shadow: 0 5px 25px #0008, 0 0 20px var(--accent-glow, #65ff9a22); font-size: 20px; cursor: pointer; }
+    #accent-settings-toggle:hover { border-color: var(--green); transform: translateY(-2px); }
+    #accent-settings-panel { position: absolute; right: 0; bottom: 58px; width: min(290px, calc(100vw - 40px)); padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #0b1710f5; box-shadow: 0 12px 45px #0009; }
+    #accent-settings-panel[hidden] { display: none; }
+    .accent-settings-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 5px; color: var(--green); font-size: 12px; }
+    .accent-settings-note { margin: 0 0 13px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .accent-preset-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .accent-preset { display: flex; align-items: center; gap: 8px; min-height: 35px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; color: var(--text); background: #ffffff08; font: 10px var(--mono); text-align: left; cursor: pointer; }
+    .accent-preset[aria-pressed="true"] { border-color: var(--green); background: var(--green)18; }
+    .accent-swatch { width: 12px; height: 12px; flex: 0 0 12px; border-radius: 50%; background: var(--swatch); box-shadow: 0 0 9px var(--swatch); }
+    .accent-custom-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+    #accent-custom-color { width: 38px; height: 28px; padding: 2px; border: 1px solid var(--line); border-radius: 5px; background: transparent; cursor: pointer; }
+    @media (max-width: 600px) { #accent-settings { right: 14px; bottom: 14px; } }
+  `;
+  document.head.append(style);
+
+  const wrapper = document.createElement("div");
+  wrapper.id = "accent-settings";
+  wrapper.innerHTML = `
+    <section id="accent-settings-panel" aria-label="Accent color settings" hidden>
+      <div class="accent-settings-heading"><strong>ACCENT COLOR</strong><span>SETTINGS</span></div>
+      <p class="accent-settings-note">Choose a preset or pick any color. Your choice is saved on this device.</p>
+      <div class="accent-preset-grid" id="accent-preset-grid"></div>
+      <label class="accent-custom-row" for="accent-custom-color"><span>Custom color</span><input id="accent-custom-color" type="color" value="#65ff9a"></label>
+    </section>
+    <button id="accent-settings-toggle" type="button" aria-label="Open accent color settings" aria-expanded="false" title="Accent color settings">⚙</button>
+  `;
+  document.body.append(wrapper);
+
+  const grid = wrapper.querySelector("#accent-preset-grid");
+  ACCENT_PRESETS.forEach(preset => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "accent-preset";
+    button.dataset.accentValue = preset.value;
+    button.setAttribute("aria-pressed", "false");
+    button.innerHTML = '<span class="accent-swatch" style="--swatch:' + preset.value + '"></span><span>' + preset.name + '</span>';
+    button.addEventListener("click", () => applyAccentColor(preset.value));
+    grid.append(button);
+  });
+
+  const toggle = wrapper.querySelector("#accent-settings-toggle");
+  const panel = wrapper.querySelector("#accent-settings-panel");
+  toggle.addEventListener("click", () => {
+    const open = panel.hidden;
+    panel.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close accent color settings" : "Open accent color settings");
+  });
+  wrapper.querySelector("#accent-custom-color").addEventListener("input", event => {
+    applyAccentColor(event.target.value);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !panel.hidden) {
+      panel.hidden = true;
+      toggle.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  let savedAccent = "#65ff9a";
+  try { savedAccent = localStorage.getItem("lyte-directory-accent") || savedAccent; } catch (_) {}
+  applyAccentColor(savedAccent);
+}
+
+
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initDirectory);
+  document.addEventListener("DOMContentLoaded", () => {
+    initAccentSettings();
+    initDirectory();
+  });
 } else {
+  initAccentSettings();
   initDirectory();
 }
