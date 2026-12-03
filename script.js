@@ -71,6 +71,28 @@ const PROFILE_LINKS = [
   },
 ];
 
+/* =========================================================
+   SECTION 00: PERSONAL NAME
+   Change this value to update the name shown around the site.
+   Keep GITHUB_USER below as your actual GitHub username.
+   ========================================================= */
+const DIRECTORY_NAME = "CHR0M4";
+
+function applyDirectoryName() {
+  const name = String(DIRECTORY_NAME || "").trim();
+  if (!name) return;
+  document.title = name + "'s Directory";
+
+  const brandName = document.querySelector(".brand > span");
+  if (brandName) brandName.textContent = name;
+
+  const heroName = document.querySelector(".hero .gradient-text");
+  if (heroName) heroName.textContent = name + "'s Directory";
+
+  const aboutLead = document.querySelector(".about-lead");
+  if (aboutLead) aboutLead.textContent = aboutLead.textContent.replace(/CHR0M4/g, name);
+}
+
 const GITHUB_USER = "Lyte3075";
 let ALL_REPOSITORIES = [];
 let currentView = "selected";
@@ -434,10 +456,12 @@ function initAccentSettings() {
 
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", () => {
+    applyDirectoryName();
     initAccentSettings();
     initDirectory();
   });
 } else {
+  applyDirectoryName();
   initAccentSettings();
   initDirectory();
 }
