@@ -3,7 +3,7 @@
    Change these values to configure the directory.
    ========================================================= */
 
-const DIRECTORY_NAME = "CHR0M4";
+const DIRECTORY_NAME = "匚卄尺0爪4";
 const SITE_ACCENT_PRESET = "Vivid Red";
 
 const ACCENT_PRESETS = {
