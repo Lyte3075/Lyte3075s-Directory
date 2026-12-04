@@ -45,7 +45,7 @@ const PROJECTS = [
     tags: ["JavaScript", "IDE", "Learning"]
   },
   {
-    title: "Kara's Proxy",
+    title: "Kara Chroma's Proxy",
     description: "A web proxy built in Vite (React).",
     url: "https://kara-proxy.vercel.app/",
     icon: "assets/icons/kara-proxy-icon.png",
