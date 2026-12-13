@@ -26,7 +26,7 @@ const ACCENT_PRESETS = {
 const PROJECTS = [
   {
     title: "Hyper-Pop",
-    description: "A playful digital playground packed with web tools, games, experiments, and curious little discoveries.",
+    description: "A playful digital playground packed with web tools, games, and experiments.",
     url: "https://hyper-pop.pntr.dev/",
     icon: "assets/icons/hyperpop-icon.svg",
     image: "assets/images/hyperpop-thumbnail.png",
@@ -36,7 +36,7 @@ const PROJECTS = [
   },
   {
     title: "SingulaX",
-    description: "An evolving programming-language and IDE project exploring approachable syntax, creative coding, and 3D ideas.",
+    description: "A programming language and IDE project with easy syntax, creative coding, and 3D ideas.",
     url: "https://singulax.pntr.dev/",
     icon: "assets/icons/singulax-icon.png",
     image: "assets/images/singulax-thumbnail.png",
@@ -63,6 +63,16 @@ const PROJECTS = [
     imageAlt: "Con(Skill)ation project preview",
     type: "TREE / MAP",
     tags: ["Skills", "Tree", "Mapping"]
+  },
+  {
+    title: "Condensation Connect",
+    description: "A chat app to talk and call with others.",
+    url: "https://c-c.pntr.dev:",
+    icon: "assets/icons/cc-icon.png",
+    image: "assets/images/cc-thumbnail.png",
+    imageAlt: "Condensation Connect project preview",
+    type: "CHAT / CALL",
+    tags: ["Chat", "Call", "Social"]
   },
 ];
 
