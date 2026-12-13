@@ -2,12 +2,6 @@
 
 A personal homepage and hub for Lyte3075's websites, projects, experiments, and links.
 
-## **Live Sites**
+## **Live Site**
 
 * Main: https://lyte3075.is-a.dev/
-
-* Secondary: https://lyte3075.is-local.org/
-
-* Cloudflare Pages: https://lyte3075.pages.dev/
-
-* Vercel: https://lyte3075.vercel.app/
