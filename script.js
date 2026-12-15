@@ -27,7 +27,7 @@ const PROJECTS = [
   {
     title: "Hyper-Pop",
     description: "A playful digital playground packed with web tools, games, and experiments.",
-    url: "https://hyper-pop.pntr.dev/",
+    url: "https://lyte3075.github.io/Hyper-Pop/",
     icon: "assets/icons/hyperpop-icon.svg",
     image: "assets/images/hyperpop-thumbnail.png",
     imageAlt: "Hyper-Pop project preview",
@@ -37,7 +37,7 @@ const PROJECTS = [
   {
     title: "SingulaX",
     description: "A programming language and IDE project with easy syntax, creative coding, and 3D ideas.",
-    url: "https://singulax.pntr.dev/",
+    url: "https://lyte3075.github.io/SingulaX/",
     icon: "assets/icons/singulax-icon.png",
     image: "assets/images/singulax-thumbnail.png",
     imageAlt: "SingulaX project preview",
