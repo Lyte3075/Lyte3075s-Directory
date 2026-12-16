@@ -27,7 +27,7 @@ const PROJECTS = [
   {
     title: "Hyper-Pop",
     description: "A playful digital playground packed with web tools, games, and experiments.",
-    url: "https://lyte3075.github.io/Hyper-Pop/",
+    url: "https://hyper-pop-lyte3075.vercel.app/",
     icon: "assets/icons/hyperpop-icon.svg",
     image: "assets/images/hyperpop-thumbnail.png",
     imageAlt: "Hyper-Pop project preview",
