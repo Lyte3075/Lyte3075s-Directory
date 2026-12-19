@@ -4,7 +4,7 @@
    ========================================================= */
 
 const DIRECTORY_NAME = "匚卄尺0爪4";
-const SITE_ACCENT_PRESET = "Vivid Red";
+const SITE_ACCENT_PRESET = "Amber";
 
 const ACCENT_PRESETS = {
   "Green": "#65ff9a",
