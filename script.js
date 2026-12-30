@@ -13,6 +13,7 @@ const ACCENT_PRESETS = {
   "Violet": "#a78bfa",
   "Amber": "#fbbf24",
   "Pink": "#f472b6",
+  "Miku Nakano": "#405dab",
   "White": "#e5e7eb"
 };
 
