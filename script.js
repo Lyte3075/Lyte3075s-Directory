@@ -3,8 +3,8 @@
    Change these values to configure the directory.
    ========================================================= */
 
-const DIRECTORY_NAME = "《 ✦ 𝓀𝒶𝓇𝒶 𝒸𝒽𝓇𝑜𝓂𝒶 ✦ 》";
-const SITE_ACCENT_PRESET = "Amber";
+const DIRECTORY_NAME = "《✦𝓀𝒶𝓇𝒶 𝒸𝒽𝓇𝑜𝓂𝒶✦》";
+const SITE_ACCENT_PRESET = "Miku Nakano";
 
 const ACCENT_PRESETS = {
   "Green": "#65ff9a",
