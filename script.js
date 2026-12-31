@@ -4,7 +4,7 @@
    ========================================================= */
 
 const DIRECTORY_NAME = "《✦𝓀𝒶𝓇𝒶 𝒸𝒽𝓇𝑜𝓂𝒶✦》";
-const SITE_ACCENT_PRESET = "Miku Nakano";
+const SITE_ACCENT_PRESET = "Ichika Nakano (Mommy)";
 
 const ACCENT_PRESETS = {
   "Green": "#65ff9a",
@@ -12,7 +12,7 @@ const ACCENT_PRESETS = {
   "Azure": "#38bdf8",
   "Violet": "#a78bfa",
   "Amber": "#fbbf24",
-  "Pink": "#f472b6",
+  "Ichika Nakano (Mommy)": "#f472b6",
   "Miku Nakano": "#405dab",
   "White": "#e5e7eb"
 };
@@ -91,6 +91,12 @@ const PROFILE_LINKS = [
     description: "My YT Channel",
     url: "https://www.youtube.com/@Lyte3075",
     icon: "assets/icons/youtube-icon.png"
+  },
+  
+    title: "TikTok",
+    description: "My TikTok Account",
+    url: "https://tiktok.com/@Lyte3075",
+    icon: "assets/icons/tiktok-icon.png"
   },
   {
     title: "My Discord Server",
