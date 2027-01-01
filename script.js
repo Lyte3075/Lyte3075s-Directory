@@ -7,13 +7,19 @@ const DIRECTORY_NAME = "《✦𝓀𝒶𝓇𝒶 𝒸𝒽𝓇𝑜𝓂𝒶✦》";
 const SITE_ACCENT_PRESET = "Ichika Nakano";
 
 const ACCENT_PRESETS = {
+  // The Quintessential Quintuplets
+  "Ichika Nakano": "#f5a623",
+  "Nino Nakano": "#a855f7",
+  "Miku Nakano": "#405dab",
+  "Yotsuba Nakano": "#65c466",
+  "Itsuki Nakano": "#e74c3c",
+
+  // General presets
   "Green": "#65ff9a",
   "Vivid Red": "#ff1744",
   "Azure": "#38bdf8",
   "Violet": "#a78bfa",
   "Amber": "#fbbf24",
-  "Ichika Nakano": "#f472b6",
-  "Miku Nakano": "#405dab",
   "White": "#e5e7eb"
 };
 
