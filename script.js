@@ -4,7 +4,7 @@
    ========================================================= */
 
 const DIRECTORY_NAME = "《✦𝓀𝒶𝓇𝒶 𝒸𝒽𝓇𝑜𝓂𝒶✦》";
-const SITE_ACCENT_PRESET = "Ichika Nakano (Mommy)";
+const SITE_ACCENT_PRESET = "Ichika Nakano";
 
 const ACCENT_PRESETS = {
   "Green": "#65ff9a",
@@ -12,7 +12,7 @@ const ACCENT_PRESETS = {
   "Azure": "#38bdf8",
   "Violet": "#a78bfa",
   "Amber": "#fbbf24",
-  "Ichika Nakano (Mommy)": "#f472b6",
+  "Ichika Nakano": "#f472b6",
   "Miku Nakano": "#405dab",
   "White": "#e5e7eb"
 };
