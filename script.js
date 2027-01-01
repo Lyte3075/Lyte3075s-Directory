@@ -92,7 +92,7 @@ const PROFILE_LINKS = [
     url: "https://www.youtube.com/@Lyte3075",
     icon: "assets/icons/youtube-icon.png"
   },
-  
+  {
     title: "TikTok",
     description: "My TikTok Account",
     url: "https://tiktok.com/@Lyte3075",
